@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>IQ QUIZ | C++ OOP Project — Intelligence · Challenge · Compete</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+    <!-- FIXED NAVBAR - position fixed working -->
+    <div class="neon-nav" id="navbar">
+        <div class="nav-container">
+            <div class="logo">IQ::QUIZ</div>
+            <div class="nav-links">
+                <div class="nav-link" data-nav="home">Home</div>
+                <div class="nav-link" data-nav="overview">Overview</div>
+                <div class="nav-link" data-nav="features">Features</div>
+                <div class="nav-link" data-nav="team">Team</div>
+                <div class="nav-link" data-nav="tech">Stack</div>
+            </div>
+            <button class="menu-btn" id="menuBtn"><div class="menu-icon"></div></button>
+        </div>
+    </div>
+    
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-link" data-nav="home">Home</div>
+        <div class="mobile-nav-link" data-nav="overview">Overview</div>
+        <div class="mobile-nav-link" data-nav="features">Features</div>
+        <div class="mobile-nav-link" data-nav="team">Team</div>
+        <div class="mobile-nav-link" data-nav="tech">Stack</div>
+    </div>
+
+    <div class="scroll-pill"></div>
+    <canvas id="bg"></canvas>
+
+    <div class="ui-layer">
+        <!-- HOME Section -->
+        <section id="home" style="opacity:1; transform:translateY(0)">
+            <div class="tech-badge mb-4">C++ / OOP · Assignment Project</div>
+            <h1 class="hero-title">IQ QUIZ<br>GAME</h1>
+            <p class="text-cyan-400 font-light tracking-widest text-sm mt-4">Intelligence · Challenge · Compete</p>
+            <p class="text-gray-400 text-center max-w-xl mt-6 khmer-text">ល្បែងសំណួរល្បងប្រាជ្ញា — ដើម្បីកម្សាន្ត ស្វែងរកចំណេះដឹង និងប្រកួតប្រជែងពិន្ទុ</p>
+            <div class="flex gap-6 mt-8 flex-wrap justify-center">
+                <span class="feature-badge">C++</span>
+                <span class="feature-badge">Dev C++</span>
+                <span class="feature-badge">Binary File</span>
+                <span class="feature-badge">OOP</span>
+                <span class="feature-badge">4 Members</span>
+            </div>
+            <div class="mt-8 text-xs text-gray-500 tracking-widest">SCROLL</div>
+        </section>
+
+        <!-- OVERVIEW Section -->
+        <section id="overview">
+            <h2 class="section-title reveal-item">Overview</h2>
+            <div class="grid md:grid-cols-2 gap-6 max-w-5xl w-full">
+                <div class="glass-card p-6 reveal-item">
+                    <div class="text-4xl mb-3">🎯</div>
+                    <h3 class="text-xl font-bold mb-2">Purpose</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Quiz IQ ត្រូវបានបង្កើតឡើងក្នុងគោលបំណងជាល្បែងសំណួរកម្សាន្ត នៅពេលទំនេរ បន្ទាប់ពីការសិក្សា ឬការងារ ដើម្បីកាត់បន្ថយភាពតានតឹង និងបង្កើននូវចំណេះដឹង។</p>
+                </div>
+                <div class="glass-card p-6 reveal-item">
+                    <div class="text-4xl mb-3">🧠</div>
+                    <h3 class="text-xl font-bold mb-2">Gameplay</h3>
+                    <p class="text-gray-300 text-sm">Player អាចឆ្លើយសំណួរចំណេះដឹងទូទៅ ទាក់ទងទៅនឹងសង្គម ប្រវត្តិសាស្រ្ត គណិតវិទ្យា ហើយប្រកួតពិន្ទុ Top Player ជាមួយអ្នកលេងផ្សេងទៀត។</p>
+                </div>
+                <div class="glass-card p-6 reveal-item">
+                    <div class="text-4xl mb-3">🔐</div>
+                    <h3 class="text-xl font-bold mb-2">Account System</h3>
+                    <p class="text-gray-300 text-sm">Player អាចបង្កើត Account, Log in, Sign in ជា Account ផ្ទាល់ខ្លួន ហើយទិន្ន័យរបស់ Player ត្រូវបានរក្សាទុកក្នុង File ដោយមិនបាត់បង់។</p>
+                </div>
+                <div class="glass-card p-6 reveal-item">
+                    <div class="text-4xl mb-3">🏆</div>
+                    <h3 class="text-xl font-bold mb-2">Competition</h3>
+                    <p class="text-gray-300 text-sm">Player អាចប្រកួតប្រជែងពិន្ទុគ្នា ដើម្បីស្វែងរក Top Player ហើយ Score ទាំងអស់ត្រូវបានរក្សាទុកជាអចិន្ត្រៃយ៍ក្នុង Binary File។</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES Section (12 Features) -->
+        <section id="features">
+            <h2 class="section-title reveal-item">Game Features</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl w-full">
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">🔐</div><p class="font-bold text-sm">Sign In / Log In</p><p class="text-xs text-gray-400">Account system</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">📊</div><p class="font-bold text-sm">Score System</p><p class="text-xs text-gray-400">Track multiple sessions</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">❓</div><p class="font-bold text-sm">Q&A Format</p><p class="text-xs text-gray-400">General knowledge</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">✓✗</div><p class="font-bold text-sm">True & False</p><p class="text-xs text-gray-400">Quick challenge</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">📜</div><p class="font-bold text-sm">History</p><p class="text-xs text-gray-400">Historical category</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">📐</div><p class="font-bold text-sm">Mathematics</p><p class="text-xs text-gray-400">Math-based quiz</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">✨</div><p class="font-bold text-sm">Animations</p><p class="text-xs text-gray-400">Loading & outro</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">🔊</div><p class="font-bold text-sm">Sound Effects</p><p class="text-xs text-gray-400">Immersive audio</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">⌨️</div><p class="font-bold text-sm">Keyboard Controls</p><p class="text-xs text-gray-400">Full control system</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">🏅</div><p class="font-bold text-sm">Top Player</p><p class="text-xs text-gray-400">Leaderboard & ranking</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">⚠️</div><p class="font-bold text-sm">Warning Messages</p><p class="text-xs text-gray-400">Exit confirmation</p></div>
+                <div class="glass-card p-4 text-center reveal-item"><div class="text-2xl mb-1">💾</div><p class="font-bold text-sm">Binary File Storage</p><p class="text-xs text-gray-400">Persistent data</p></div>
+            </div>
+        </section>
+
+        <!-- ENHANCED TEAM Section with Cool Animations & Images -->
+        <section id="team">
+            <h2 class="section-title reveal-item">The Members</h2>
+            <div class="team-grid">
+                <div class="team-card reveal-item">
+                    <img src="./src/kheang.jpg" alt="Say Mengkheang" class="team-avatar">
+                    <div class="team-name">Say Mengkheang</div>
+                    <div class="team-id">ID · 5832</div>
+                    <div class="team-role-glow">សាយ ម៉េងឃាង</div>
+                </div>
+                <div class="team-card reveal-item">
+                    <img src="./src/rathana.jpg" alt="Keo Sereiratana" class="team-avatar">
+                    <div class="team-name">Keo Sereiratana</div>
+                    <div class="team-id">ID · 5833</div>
+                    <div class="team-role-glow">កែវ សេរីរតនា</div>
+                </div>
+                <div class="team-card reveal-item">
+                    <img src="./src/vathana11.JPG" alt="Sothea Vathana" class="team-avatar">
+                    <div class="team-name">Sothea Vathana</div>
+                    <div class="team-id">ID · 5800</div>
+                    <div class="team-role-glow">សុធា វឌ្ឍនា</div>
+                </div>
+                <div class="team-card reveal-item">
+                    <img src="./src/reach.jpg" alt="Roth Reach" class="team-avatar">
+                    <div class="team-name">Roth Reach</div>
+                    <div class="team-id">ID · 5829</div>
+                    <div class="team-role-glow">រត័្ន រាជ្យ</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TECHNOLOGY Stack & Instructors -->
+        <section id="tech">
+            <h2 class="section-title reveal-item">Stack</h2>
+            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mb-12">
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">C++ Programming</span></div>
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">OOP (Object-Oriented)</span></div>
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">Dev C++ IDE</span></div>
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">Binary File (.bin)</span></div>
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">File I/O</span></div>
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">Console UI</span></div>
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">Linked List</span></div>
+                <div class="glass-card px-6 py-3 reveal-item"><span class="font-mono text-cyan-400">Struct / Class</span></div>
+            </div>
+            
+            <h2 class="section-title reveal-item mt-8">Guided By</h2>
+            <div class="glass-card p-8 max-w-2xl w-full text-center reveal-item">
+                <div class="text-3xl mb-2">👨‍🏫</div>
+                <h3 class="text-xl font-bold">C++ / OOP Course</h3>
+                <p class="text-cyan-400 mt-2">បង្រៀនដោយ លោកគ្រូ Hinsy Uon និង Eav Phanith</p>
+                <p class="text-gray-400 text-sm mt-3">Subject: C++ Programming Language with OOP Concepts</p>
+            </div>
+            
+            <div class="mt-12 text-center border-t border-cyan-500/20 pt-8 w-full">
+                <p class="text-sm text-gray-400">QUIZ IQ</p>
+                <p class="text-xs text-gray-500 mt-2">© 2025 Quiz IQ Project Team · C++ / OOP Assignment</p>
+                <p class="text-xs text-gray-500">5 Members · IDs: 5800, 5826, 5829, 5832, 5833</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Three.js Background (4K optimized)
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#bg'), antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.setZ(30);
+
+        const geometry = new THREE.IcosahedronGeometry(13, 1);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00f3ff, wireframe: true, transparent: true, opacity: 0.2 });
+        const brainCore = new THREE.Mesh(geometry, material);
+        scene.add(brainCore);
+        
+        const innerGeo = new THREE.IcosahedronGeometry(8, 0);
+        const innerMat = new THREE.MeshBasicMaterial({ color: 0x3a8eff, wireframe: true, transparent: true, opacity: 0.12 });
+        const innerCore = new THREE.Mesh(innerGeo, innerMat);
+        scene.add(innerCore);
+        
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 2000;
+        const posArray = new Float32Array(particlesCount * 3);
+        for(let i = 0; i < particlesCount; i++) {
+            posArray[i*3] = (Math.random() - 0.5) * 120;
+            posArray[i*3+1] = (Math.random() - 0.5) * 80;
+            posArray[i*3+2] = (Math.random() - 0.5) * 100 - 20;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({ size: 0.06, color: 0x44ccff, transparent: true, opacity: 0.5 });
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+        
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = [];
+        for (let i = 0; i < 800; i++) {
+            starPos.push((Math.random() - 0.5) * 400);
+            starPos.push((Math.random() - 0.5) * 200);
+            starPos.push((Math.random() - 0.5) * 150 - 70);
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(starPos), 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x88aaff, size: 0.08, transparent: true, opacity: 0.4 }));
+        scene.add(stars);
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            brainCore.rotation.y += 0.0015;
+            brainCore.rotation.x += 0.001;
+            innerCore.rotation.y -= 0.0007;
+            particlesMesh.rotation.y += 0.0003;
+            stars.rotation.y -= 0.0001;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // GSAP Scroll
+        gsap.registerPlugin(ScrollTrigger);
+        const sections = gsap.utils.toArray('section');
+        sections.forEach((section, i) => {
+            if(i === 0) return;
+            gsap.fromTo(section, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1, scrollTrigger: { trigger: section, start: "top 80%", end: "top 25%", scrub: 1 } });
+        });
+        gsap.to(camera.position, { z: 9, duration: 2, scrollTrigger: { trigger: ".ui-layer", start: "top top", end: "bottom bottom", scrub: 1.5 } });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Navbar hide on scroll (but stays fixed)
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScroll && window.scrollY > 80 && !mobileNav.classList.contains('active')) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScroll = window.scrollY;
+        });
+        
+        // Navigation clicks
+        document.querySelectorAll('.mobile-nav-link, .nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                menuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+                const targetId = link.getAttribute('data-nav');
+                if(targetId) {
+                    const target = document.getElementById(targetId);
+                    if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('revealed'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // Initial reveal
+        setTimeout(() => {
+            document.querySelectorAll('.reveal-item').forEach(el => {
+                if(el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('revealed');
+            });
+        }, 200);
+    </script>
+</body>
+</html>
